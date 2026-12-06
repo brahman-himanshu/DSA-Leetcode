@@ -1,0 +1,24 @@
+Given a non-empty array of integers nums, every element appears twice except for one. Find that single one.
+
+You must implement a solution with a linear runtime complexity and use only constant extra space.
+
+solution ==
+
+class Solution {
+public:
+    int singleNumber(vector<int>& nums) {
+       unordered_map<int, int> hash;
+        int n = nums.size();
+        for(int i = 0 ; i<n ; i++){
+            hash[nums[i]]++;
+            }
+            for(int i =0 ; i<n ; i++){
+                if(hash[nums[i]]==1){
+                    return nums[i];
+                }
+            }
+
+        
+        return 0 ; 
+    }
+};
