@@ -1,0 +1,24 @@
+Given a string text, you want to use the characters of text to form as many instances of the word "balloon" as possible.
+
+You can use each character in text at most once. Return the maximum number of instances that can be formed.
+
+
+solution ==
+
+class Solution {
+public:
+    int maxNumberOfBalloons(string text) {
+        int n = text.size();
+        int hash[26] = {0};
+        for(int i = 0 ; i < n;i++){
+            hash[text[i]-'a']++;
+        }
+          int b = hash['b' - 'a'];
+        int a = hash['a' - 'a'];
+        int l = hash['l' - 'a'] / 2;
+        int o = hash['o' - 'a'] / 2;
+        int n1 = hash['n' - 'a'];
+        return min({b, a, l, o, n1});
+
+    }
+};
