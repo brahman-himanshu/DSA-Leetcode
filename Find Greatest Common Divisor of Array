@@ -1,0 +1,25 @@
+Given an integer array nums, return the greatest common divisor of the smallest number and largest number in nums.
+
+The greatest common divisor of two numbers is the largest positive integer that evenly divides both numbers.
+
+solution ==
+
+class Solution {
+public:
+    int findGCD(vector<int>& nums) {
+        int n = nums.size();
+
+        sort(nums.begin(), nums.end());
+
+        int smallest = nums[0];
+        int largest = nums[n-1];
+
+        while(largest % smallest != 0) {
+            int rem = largest % smallest;
+            largest = smallest;
+            smallest = rem;
+        }
+
+        return smallest;
+    }
+};
